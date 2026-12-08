@@ -1,40 +1,153 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="hero">
-  <h1>Python Technical Debt Analyzer</h1>
-  <p>Upload a Python file or a zipped project. Get a ranked risk report, a quality gate verdict and refactoring advice.</p>
+<section class="landing-hero">
+  <span class="eyebrow">TECHNICAL DEBT ANALYZER</span>
+
+  <h1>Know where your Python code will <span>hurt you next</span></h1>
+
+  <p class="lead">
+    Upload a Python file or a zipped project. Get a ranked risk report,
+    a quality gate verdict and refactoring advice.
+  </p>
+
+  <div class="cta-row">
+    <a href="/upload" class="hero-btn">Analyze your project <span aria-hidden="true">→</span></a>
+    <a href="#how-it-works" class="hero-btn-outline">How it works</a>
+  </div>
+
+  <div class="shot-wrap">
+    <div class="shot-hatch" aria-hidden="true"></div>
+    <div class="shot">
+      <img src="{{ url_for('static', filename='img/results-preview.png') }}"
+           alt="Example results page showing risk ranking and charts">
+    </div>
+  </div>
 </section>
 
-{% if error %}<div class="error">{{ error }}</div>{% endif %}
+<section class="components steps" id="how-it-works">
+  <span class="eyebrow">HOW IT WORKS</span>
+  <h2>From a Python file to a ranked risk report in four steps</h2>
+  <p class="components-lead">
+    No setup and no configuration. Upload your code and the analyzer does the rest.
+  </p>
 
-<form id="upload-form" action="/analyze" method="post" enctype="multipart/form-data">
-  <label id="dropzone" class="dropzone" for="file-input">
-    <input id="file-input" type="file" name="project" accept=".py,.zip" hidden>
-    <div class="dz-title">Select File</div>
-    <div class="dz-sub" id="dz-text">Browse or drag &amp; drop a .py or .zip file here</div>
-  </label>
-  <div class="actions">
-    <button id="analyse-btn" class="btn" type="submit" disabled>Analyse project</button>
+  <div class="components-grid">
+  <div class="component">
+    <span class="component-num">01</span>
+    <h3>Prepare</h3>
+    <p class="component-tag">Single file or whole project</p>
+    <p>Use a single .py file, or zip your project folder.</p>
   </div>
-</form>
-
-<h2 class="section">How it works</h2>
-<p class="section-sub">Four steps, no setup.</p>
-<div class="grid">
-  <div class="card"><div class="step-num">1</div><h3>Prepare</h3><p>Use a single .py file, or zip your project folder.</p></div>
-  <div class="card"><div class="step-num">2</div><h3>Upload</h3><p>Drag the file onto the box above, or click to browse.</p></div>
-  <div class="card"><div class="step-num">3</div><h3>Analyse</h3><p>Metrics, code smells and model predictions are computed for every file.</p></div>
-  <div class="card"><div class="step-num">4</div><h3>Review</h3><p>See the quality gate verdict, the risk ranking and what to fix first.</p></div>
+  <div class="component">
+    <span class="component-num">02</span>
+    <h3>Upload</h3>
+    <p class="component-tag">Drag, drop, done</p>
+    <p>Open the upload page, then drag your file onto the box or click to browse.</p>
+  </div>
+  <div class="component">
+    <span class="component-num">03</span>
+    <h3>Analyse</h3>
+    <p class="component-tag">Every file, every metric</p>
+    <p>Metrics, code smells and model predictions are computed for every file.</p>
+  </div>
+  <div class="component">
+    <span class="component-num">04</span>
+    <h3>Review</h3>
+    <p class="component-tag">Know what to fix first</p>
+    <p>See the quality gate verdict, the risk ranking and what to fix first.</p>
+  </div>
 </div>
+</section>
 
-<h2 class="section">What happens to your code</h2>
-<p class="section-sub">Four stages, each one explainable.</p>
-<div class="grid">
-  <div class="card"><h3>Static analysis</h3><p>Python's AST and Radon measure lines of code, cyclomatic complexity, Halstead metrics and the maintainability index.</p></div>
-  <div class="card"><h3>Code smells</h3><p>Rule-based detectors find long functions, magic numbers, poor naming and duplicated code.</p></div>
-  <div class="card"><h3>Machine learning</h3><p>Random Forest models trained on a published Python code smell dataset predict Large Class and Long Method smells.</p></div>
-  <div class="card"><h3>Quality gate</h3><p>File scores combine into a LOW, MEDIUM or HIGH rating, and the project passes or fails the gate.</p></div>
-</div>
+<section class="components" id="about">
+  <span class="eyebrow">ANALYSIS PIPELINE</span>
+  <h2>The four components of technical debt analysis</h2>
+  <p class="components-lead">
+    Here's how the analyzer turns raw Python code into a ranked risk report,
+    from measurement through prediction to a final verdict.
+  </p>
+
+  <div class="components-grid">
+    <div class="component">
+      <span class="component-num">01</span>
+      <h3>Static analysis</h3>
+      <p class="component-tag">Measured, not guessed</p>
+      <p>Python's AST and Radon measure lines of code, cyclomatic complexity, Halstead metrics and the maintainability index for every file.</p>
+    </div>
+    <div class="component">
+      <span class="component-num">02</span>
+      <h3>Code smells</h3>
+      <p class="component-tag">Rule-based and explainable</p>
+      <p>Detectors find long functions, magic numbers, poor naming and duplicated code, and point to the exact location.</p>
+    </div>
+    <div class="component">
+      <span class="component-num">03</span>
+      <h3>Machine learning</h3>
+      <p class="component-tag">Trained on real data</p>
+      <p>Random Forest models trained on a published Python code smell dataset predict Large Class and Long Method smells.</p>
+    </div>
+    <div class="component" id="quality-gate">
+      <span class="component-num">04</span>
+      <h3>Quality gate</h3>
+      <p class="component-tag">A clear verdict</p>
+      <p>File scores combine into a LOW, MEDIUM or HIGH rating. The project passes or fails the gate, with refactoring advice on what to fix first.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="coverage" id="coverage">
+  <span class="eyebrow">COVERAGE</span>
+  <h2>Everything measured, detected and predicted</h2>
+  <p class="components-lead">
+    Metrics, code smells and model predictions, all computed for every Python file you upload.
+  </p>
+
+  <div class="coverage-box">
+    <input type="checkbox" id="coverage-toggle" class="coverage-toggle">
+
+    <div class="coverage-grid">
+      <div class="coverage-tile"><span class="coverage-kind">Metric</span><span class="coverage-name">Lines of code</span></div>
+      <div class="coverage-tile"><span class="coverage-kind">Metric</span><span class="coverage-name">Cyclomatic complexity</span></div>
+      <div class="coverage-tile"><span class="coverage-kind">Metric</span><span class="coverage-name">Halstead metrics</span></div>
+      <div class="coverage-tile"><span class="coverage-kind">Metric</span><span class="coverage-name">Maintainability index</span></div>
+      <div class="coverage-tile"><span class="coverage-kind">Smell</span><span class="coverage-name">Long function</span></div>
+      <div class="coverage-tile"><span class="coverage-kind">Smell</span><span class="coverage-name">Magic numbers</span></div>
+      <div class="coverage-tile"><span class="coverage-kind">Smell</span><span class="coverage-name">Poor naming</span></div>
+      <div class="coverage-tile"><span class="coverage-kind">Smell</span><span class="coverage-name">Duplicate code</span></div>
+    </div>
+
+    <div class="coverage-more-wrap">
+      <div class="coverage-more">
+        <div class="coverage-grid coverage-grid-more">
+          <div class="coverage-tile"><span class="coverage-kind">ML model</span><span class="coverage-name">Large Class</span></div>
+          <div class="coverage-tile"><span class="coverage-kind">ML model</span><span class="coverage-name">Long Method</span></div>
+          <div class="coverage-tile"><span class="coverage-kind">Output</span><span class="coverage-name">Risk score</span></div>
+          <div class="coverage-tile"><span class="coverage-kind">Output</span><span class="coverage-name">Quality gate</span></div>
+          <div class="coverage-tile"><span class="coverage-kind">Output</span><span class="coverage-name">Refactoring advice</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="coverage-expand-row">
+      <label for="coverage-toggle" class="coverage-expand-btn">
+        <span class="expand-more">Expand <span aria-hidden="true">+</span></span>
+        <span class="expand-less">Collapse <span aria-hidden="true">−</span></span>
+      </label>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
 
 <h2 class="section">FAQ</h2>
 <p class="section-sub">&nbsp;</p>
@@ -54,8 +167,4 @@
   <summary>How is the risk score calculated?</summary>
   <p>It is a weighted score: 25% model-predicted smell probability, 25% maintainability, 15% complexity and 35% detected smell count. Below 0.33 is LOW, below 0.66 is MEDIUM, and anything higher is HIGH.</p>
 </details>
-{% endblock %}
-
-{% block scripts %}
-<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
 {% endblock %}

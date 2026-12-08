@@ -7,12 +7,55 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body class="{% block body_class %}{% endblock %}">
-  <nav>
+
+  <header class="site-header">
     <div class="nav-inner">
       <a class="brand" href="/">Debt<span>Analyzer</span></a>
-      <span class="nav-tag">Static analysis + machine learning for Python</span>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+
+      <nav class="primary-links" id="primary-links" aria-label="Primary">
+        <div class="has-menu">
+          <button type="button" class="menu-btn">Product <span class="chev">▾</span></button>
+          <div class="dropdown">
+            <a href="/upload">Analyze code</a>
+            <a href="/#how-it-works">How it works</a>
+            <a href="/#quality-gate">Quality gate</a>
+          </div>
+        </div>
+        <div class="has-menu">
+          <button type="button" class="menu-btn">Metrics <span class="chev">▾</span></button>
+          <div class="dropdown">
+            <a href="/#coverage">Cyclomatic complexity</a>
+            <a href="/#coverage">Halstead</a>
+            <a href="/#coverage">Maintainability index</a>
+            <a href="/#coverage">Code smells</a>
+          </div>
+        </div>
+        <a href="https://github.com/YOUR_USERNAME/technical-debt-analyzer" target="_blank" rel="noopener">GitHub</a>
+        <a href="/#about">About</a>
+      </nav>
     </div>
-  </nav>
+  </header>
+
+  {# The sub navigation bar belongs to the landing page only. #}
+  {% if request.path == '/' %}
+  <div class="subbar">
+    <div class="nav-inner sub-inner">
+      <a class="sub-title active" href="/">Analyzer</a>
+      <span class="divider"></span>
+      <nav class="sub-links" aria-label="Analyzer">
+        <a href="/#how-it-works">How it works</a>
+        <a href="/#coverage">Coverage</a>
+        <a href="/upload">Upload</a>
+      </nav>
+      <div class="sub-actions">
+        <a class="hero-btn hero-btn-sm" href="/upload">Get started <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
   <main>
     {% block content %}{% endblock %}
   </main>
@@ -23,6 +66,7 @@
     <p>Analysing your project. Large projects can take a minute.</p>
   </div>
 
+  <script src="{{ url_for('static', filename='js/nav.js') }}"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

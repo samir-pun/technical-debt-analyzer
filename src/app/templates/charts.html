@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ chart_pages[current] }} - {{ result.project_name }}{% endblock %}
+{% block body_class %}wide{% endblock %}
+
+{% block content %}
+{% set keys = chart_pages.keys() | list %}
+{% set idx = keys.index(current) %}
+
+<p class="crumbs">
+  <a href="{{ url_for('results', result_id=result_id) }}">← Back to results</a>
+</p>
+<h1 class="page-title">{{ result.project_name }}: charts</h1>
+
+<nav class="chart-tabs" aria-label="Charts">
+  {% for key, title in chart_pages.items() %}
+  <a class="chart-tab {{ 'active' if key == current }}"
+     href="{{ url_for('charts_page', result_id=result_id, chart=key) }}"
+     {% if key == current %}aria-current="page"{% endif %}>{{ title }}</a>
+  {% endfor %}
+</nav>
+
+{% if chart_html %}
+  {% if note %}<p class="chart-note">{{ note }}</p>{% endif %}
+
+  {# plotly.js must load BEFORE the chart fragment: it calls Plotly.newPlot as soon as it is parsed. #}
+  <script src="/plotly.js"></script>
+  <div class="panel chart-panel">{{ chart_html | safe }}</div>
+{% else %}
+  <div class="panel">
+    <p>There is no chart to show for this project.</p>
+  </div>
+{% endif %}
+
+<div class="chart-pager">
+  {% if idx > 0 %}
+  <a class="hero-btn-outline" href="{{ url_for('charts_page', result_id=result_id, chart=keys[idx - 1]) }}">← {{ chart_pages[keys[idx - 1]] }}</a>
+  {% else %}<span></span>{% endif %}
+
+  {% if idx < keys | length - 1 %}
+  <a class="hero-btn" href="{{ url_for('charts_page', result_id=result_id, chart=keys[idx + 1]) }}">{{ chart_pages[keys[idx + 1]] }} →</a>
+  {% else %}
+  <a class="hero-btn" href="{{ url_for('results', result_id=result_id) }}">Back to results</a>
+  {% endif %}
+</div>
+{% endblock %}

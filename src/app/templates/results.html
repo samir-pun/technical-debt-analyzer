@@ -5,16 +5,29 @@
 {% block content %}
 <h1 class="page-title">{{ result.project_name }}</h1>
 
+<div class="cta-row results-actions">
+  {% if result.files %}
+  <a class="hero-btn" href="{{ url_for('charts_page', result_id=result_id) }}">View charts <span aria-hidden="true">→</span></a>
+  {% endif %}
+  <a class="hero-btn-outline" href="{{ url_for('upload') }}">Analyse another project</a>
+</div>
+
 {% include "partials/_gate_summary.html" %}
+
+{% if result.files %}
 {% include "partials/_ranking_table.html" %}
 {% include "partials/_file_notes.html" %}
-{% include "partials/_charts.html" %}
+{% endif %}
 
-<p><a class="btn" href="/">Analyse another project</a></p>
-{% endblock %}
-
-{% block scripts %}
-{% if charts.distribution %}
-<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% if result.skipped %}
+<div class="panel">
+  <h3>Not analysed</h3>
+  <p class="skipped-note">These files could not be parsed, so they have no score.</p>
+  <ul class="skipped-list">
+    {% for s in result.skipped %}
+    <li><span class="note-file">{{ s.file }}</span>: {{ s.error }}</li>
+    {% endfor %}
+  </ul>
+</div>
 {% endif %}
 {% endblock %}

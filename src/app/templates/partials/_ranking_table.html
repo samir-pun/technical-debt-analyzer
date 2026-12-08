@@ -1,8 +1,7 @@
 {# Files ranked from highest to lowest risk. Needs: result #}
 <div class="panel">
-  <h3>Risk ranking</h3>
   <div class="table-wrap">
-    <table>
+    <table class="ranking">
       <tr><th>#</th><th>File</th><th>Risk</th><th>Level</th><th>Score</th><th>Smells</th><th>LOC</th><th>Complexity</th><th>MI</th></tr>
       {% for f in result.files %}
       <tr>

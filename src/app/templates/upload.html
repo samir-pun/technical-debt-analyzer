@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Upload project | Technical Debt Analyzer{% endblock %}
+{% block content %}
+<section class="upload-page">
+
+  <div class="upload-head">
+    <span class="eyebrow">ANALYZE</span>
+    <h1>Upload your <span>project</span></h1>
+    <p class="lead">
+      Upload a Python file or a zipped project. You'll get a ranked risk report,
+      a quality gate verdict and refactoring advice.
+    </p>
+  </div>
+
+  {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+
+  <div class="upload-layout">
+
+    <form id="upload-form" action="/analyze" method="post" enctype="multipart/form-data">
+      <label id="dropzone" class="dropzone" for="file-input">
+        <input id="file-input" type="file" name="project" accept=".py,.zip" hidden>
+        <svg class="dz-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>
+        </svg>
+        <div class="dz-title">Select file</div>
+        <div class="dz-sub" id="dz-text">Browse or drag &amp; drop a .py or .zip file here</div>
+      </label>
+
+      <div class="actions">
+        <button id="analyse-btn" class="hero-btn" type="submit" disabled>Analyse project <span aria-hidden="true">→</span></button>
+        <span class="actions-hint">.py or .zip, up to 500 MB</span>
+      </div>
+    </form>
+
+    <aside class="upload-side">
+      <div class="side-block">
+        <span class="component-num">01</span>
+        <h2>What you get</h2>
+        <ul class="side-list">
+          <li>A LOW, MEDIUM or HIGH risk rating for every file</li>
+          <li>A ranking, so you know what to fix first</li>
+          <li>A pass or fail quality gate for the whole project</li>
+          <li>Charts and refactoring advice for each file</li>
+        </ul>
+      </div>
+
+      <div class="side-block">
+        <span class="component-num">02</span>
+        <h2>Good to know</h2>
+        <ul class="side-list">
+          <li>Only .py files inside a zip are analysed</li>
+          <li>venv, .git and node_modules folders are skipped</li>
+          <li>Files with syntax errors are listed as not analysed</li>
+          <li>Your files are deleted as soon as the analysis finishes</li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}
