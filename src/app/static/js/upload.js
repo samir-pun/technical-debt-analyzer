@@ -12,6 +12,9 @@ function showFile() {
   if (input.files.length === 0) { return; }
   const f = input.files[0];
   const mb = (f.size / (1024 * 1024)).toFixed(2);
+
+  document.getElementById("dz-title").style.display = "none";
+
   text.textContent = f.name + "  (" + mb + " MB)";
   button.disabled = false;
 }

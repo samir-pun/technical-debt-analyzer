@@ -33,6 +33,8 @@ from ..pipeline import predict_project
 from .charts import build_charts
 
 app = Flask(__name__)
+# /charts and /charts/distribution both serve the first chart; do not redirect one to the other.
+app.url_map.redirect_defaults = False
 app.config["MAX_CONTENT_LENGTH"] = 500 * 1024 * 1024  # 500 MB upload limit
 
 ALLOWED_SUFFIXES = {".py", ".zip"}
