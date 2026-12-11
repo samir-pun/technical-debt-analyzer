@@ -1,4 +1,3 @@
-"""score_file() must work without loading any model."""
 
 import pytest
 

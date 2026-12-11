@@ -1,8 +1,3 @@
-"""
-naming.py
-
-Detects naming that doesn't follow PEP 8 conventions.
-"""
 
 from __future__ import annotations
 

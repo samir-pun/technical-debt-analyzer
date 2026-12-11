@@ -1,10 +1,4 @@
-"""
-parser.py
 
-Finds all .py files in an uploaded project and parses each into an AST
-(Abstract Syntax Tree) — the structured, tree-shaped representation of
-code that Python itself understands.
-"""
 
 from __future__ import annotations
 
@@ -22,7 +16,7 @@ IGNORED_DIR_NAMES = {
 
 @dataclass
 class ParsedFile:
-    """A single Python source file: its path, raw text, and parsed AST."""
+    
     path: Path
     relative_path: str
     source: str
@@ -31,12 +25,12 @@ class ParsedFile:
 
 
 def _should_ignore(path: Path) -> bool:
-    """True if any part of the path is inside an ignored directory."""
+    
     return any(part in IGNORED_DIR_NAMES for part in path.parts)
 
 
 def discover_python_files(project_root: Path) -> List[Path]:
-    """Recursively find every .py file under project_root, skipping junk folders."""
+    
     project_root = Path(project_root)
     py_files = [
         p for p in project_root.rglob("*.py")
@@ -46,7 +40,7 @@ def discover_python_files(project_root: Path) -> List[Path]:
 
 
 def parse_file(path: Path, project_root: Path) -> ParsedFile:
-    """Read a single .py file and parse it into an AST."""
+    
     path = Path(path)
     relative_path = str(path.relative_to(project_root))
 
@@ -65,7 +59,7 @@ def parse_file(path: Path, project_root: Path) -> ParsedFile:
 
 
 def load_project(project_root: Path) -> List[ParsedFile]:
-    """Discover and parse every .py file in a project directory."""
+    
     project_root = Path(project_root)
     py_files = discover_python_files(project_root)
     return [parse_file(p, project_root) for p in py_files]

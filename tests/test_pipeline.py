@@ -1,4 +1,4 @@
-"""Tests for the prediction pipeline: input types, zip safety and error handling."""
+
 
 import zipfile
 from pathlib import Path

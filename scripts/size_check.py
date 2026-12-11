@@ -1,14 +1,4 @@
-"""
-size_check.py
 
-Is the risk score mostly a proxy for file size?
-
-Prints Spearman rank correlations between size, smell count and risk score,
-how many files hit the smell-count cap, and how many HIGH files are tests.
-
-Run from the project root:
-    python3 -m scripts.size_check [folder]
-"""
 
 from __future__ import annotations
 

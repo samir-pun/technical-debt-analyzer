@@ -1,12 +1,4 @@
-"""
-train.py
 
-Phase 8.2 / 10 / 11 — Train and evaluate Logistic Regression and
-Random Forest on the Sandouka & Aljamaan Python Code Smell Dataset,
-for both the Large Class and Long Method variants.
-
-Run with: python3 -m src.ml.train
-"""
 
 from __future__ import annotations
 
@@ -30,7 +22,7 @@ DATASETS = {
     },
     "Long Method": {
         "path": "data/raw/Python_LongMethodSmell_Dataset.csv",
-        "label_column": "Experince Based ",  # note: dataset's actual column has a typo + trailing space
+        "label_column": "Experince Based ",  
     },
 }
 

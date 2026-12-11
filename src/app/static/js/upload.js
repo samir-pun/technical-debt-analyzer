@@ -1,5 +1,4 @@
-// Upload page: show the chosen file, support drag and drop,
-// and show the loading overlay while the analysis runs.
+
 
 const input = document.getElementById("file-input");
 const zone = document.getElementById("dropzone");

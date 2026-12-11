@@ -1,11 +1,4 @@
-"""
-quality_gate.py
 
-Project-level PASS / FAIL decision built on per-file risk results.
-
-The limits live in src/config.py. They are design decisions, modelled on
-the threshold-based quality gates used by tools such as SonarQube.
-"""
 
 from __future__ import annotations
 

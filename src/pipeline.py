@@ -1,15 +1,3 @@
-"""
-pipeline.py
-
-Single entry point for the whole system:
-    input (folder / .zip / .py) -> analysis -> ML risk scoring
-    -> ranking -> recommendations -> quality gate.
-
-The dashboard only needs to call predict_project().
-
-Run from the command line with:
-    python3 -m src.pipeline <folder | .zip | .py>
-"""
 
 from __future__ import annotations
 

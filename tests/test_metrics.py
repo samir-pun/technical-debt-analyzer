@@ -1,4 +1,4 @@
-"""Unit tests for the metric modules: LOC, complexity, maintainability, Halstead."""
+
 
 import pytest
 

@@ -1,9 +1,4 @@
-"""
-magic_number.py
 
-Detects numeric literals used directly in code instead of being
-assigned to a named constant.
-"""
 
 from __future__ import annotations
 

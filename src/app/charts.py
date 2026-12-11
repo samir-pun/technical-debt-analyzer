@@ -1,10 +1,4 @@
-"""
-charts.py
 
-Builds the Plotly charts shown on the results page. Each chart is returned
-as an HTML fragment. The page loads plotly.js once (served by the app
-itself, so no internet connection is needed).
-"""
 
 from __future__ import annotations
 
@@ -31,7 +25,7 @@ def _short(path: str) -> str:
 
 
 def _label(f: dict) -> str:
-    # The rank prefix keeps labels unique, because Plotly merges duplicate categories.
+    
     return f"{f['rank']}. {_short(f['file'])}"
 
 
@@ -149,7 +143,7 @@ def _smells(files: List[dict]) -> str:
 def _heatmap(files: List[dict]) -> str:
     z, text = [], []
     for f in files:
-        # Same normalisation as ml/risk.py compute_risk(): keep the two in sync.
+        
         ml = (f["large_class_probability"] + f["long_method_probability"]) / 2
         z.append([
             ml,
@@ -183,7 +177,7 @@ def _heatmap(files: List[dict]) -> str:
 
 
 def build_charts(result: dict) -> Dict[str, str]:
-    """Return HTML fragments for each chart, or an empty dict if there are no files."""
+    
     files = result["files"]
     if not files:
         return {}

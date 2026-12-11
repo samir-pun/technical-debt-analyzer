@@ -1,5 +1,4 @@
 
-"""A file that cannot be parsed must be reported as not analysed, never scored."""
 
 from pathlib import Path
 

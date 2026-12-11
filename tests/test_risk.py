@@ -1,4 +1,3 @@
-"""Tests for the composite risk score and its LOW / MEDIUM / HIGH tiers."""
 
 from pathlib import Path
 

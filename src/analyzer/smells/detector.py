@@ -1,10 +1,3 @@
-"""
-detector.py
-
-Orchestrates all individual smell detectors for a single parsed file.
-Adding a new detector later: write the module, import it here, add one
-line to run_all_detectors(). Nothing else needs to change.
-"""
 
 from __future__ import annotations
 
@@ -19,7 +12,7 @@ from .naming import detect_naming_issues
 
 
 def run_all_detectors(parsed_file: ParsedFile) -> List[Smell]:
-    """Run every registered smell detector against one parsed file."""
+    
     if parsed_file.tree is None:
         return []
 

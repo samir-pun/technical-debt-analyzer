@@ -1,4 +1,4 @@
-"""Checks on the central configuration and on overriding it."""
+
 
 import pytest
 

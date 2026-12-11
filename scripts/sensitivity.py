@@ -1,16 +1,4 @@
-"""
-sensitivity.py
 
-How much do the risk ratings depend on my hand-chosen weights and cut-offs?
-
-Re-scores the same project under changed settings and reports, for each
-scenario, how many files change rating, how well the file ranking is kept
-(Spearman rank correlation) and whether the quality gate verdict changes.
-The models run once per file, so large projects stay fast.
-
-Run from the project root, with a folder path (default: sample_projects):
-    python3 -m scripts.sensitivity [folder]
-"""
 
 from __future__ import annotations
 
@@ -24,7 +12,7 @@ from src.analyzer.analyzer import analyze_project
 from src.ml.quality_gate import evaluate_quality_gate
 from src.ml.risk import compute_smell_probabilities, score_file
 
-# The weights used before they were rebalanced (model probability weighted most).
+
 FIRST_WEIGHTS = {
     "smell_count": 0.10,
     "model_probability": 0.40,
@@ -63,7 +51,7 @@ def _scenarios() -> list:
 
 
 def _rank_agreement(before: list, after: list):
-    """Spearman correlation of two score lists, or None when it is not defined."""
+    
     if len(before) < 3:
         return None
     with warnings.catch_warnings():

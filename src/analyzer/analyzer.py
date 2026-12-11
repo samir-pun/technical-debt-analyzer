@@ -1,11 +1,4 @@
-"""
-analyzer.py
 
-The single public entry point for the static analysis engine.
-Combines parsing + metrics + smell detection into one structured result
-per file and per project. Files that cannot be parsed are listed under
-`skipped` and get no metrics and no risk score.
-"""
 
 from __future__ import annotations
 
@@ -24,7 +17,7 @@ from .smells.models import Smell
 
 @dataclass
 class FileAnalysisResult:
-    """All metrics + smells for a single file: one row of the dataset."""
+    
     relative_path: str
     loc: LocResult
     complexity: ComplexityResult
@@ -39,7 +32,7 @@ class FileAnalysisResult:
 
 @dataclass
 class ProjectAnalysisResult:
-    """Aggregate result for an entire project."""
+    
     project_name: str
     files: List[FileAnalysisResult] = field(default_factory=list)
     # Files that could not be parsed: [{"file": ..., "error": ...}]
@@ -64,10 +57,7 @@ class ProjectAnalysisResult:
         return sum(f.maintainability.score for f in self.files) / len(self.files)
 
     def to_rows(self) -> List[dict]:
-        """
-        Flatten into rows shaped to match the Sandouka & Aljamaan dataset's
-        feature columns exactly, plus our own extra fields appended at the end.
-        """
+        
         rows = []
         for f in self.files:
             rows.append({
@@ -91,7 +81,7 @@ class ProjectAnalysisResult:
                 "effort": f.halstead.effort,
                 "time": f.halstead.time,
                 "bugs": f.halstead.bugs,
-                # --- our own extra fields, not in the external dataset ---
+                
                 "file": f.relative_path,
                 "complexity": round(f.complexity.average_complexity, 2),
                 "maintainability_index": round(f.maintainability.score, 2),
@@ -101,7 +91,7 @@ class ProjectAnalysisResult:
 
 
 def _analyze_single_file(parsed_file: ParsedFile) -> FileAnalysisResult:
-    """Analyse one successfully parsed file."""
+    
     return FileAnalysisResult(
         relative_path=parsed_file.relative_path,
         loc=calculate_loc(parsed_file.source),
@@ -113,7 +103,7 @@ def _analyze_single_file(parsed_file: ParsedFile) -> FileAnalysisResult:
 
 
 def analyze_project(input_path: str | Path) -> ProjectAnalysisResult:
-    """Run the full static analysis pipeline on a project folder."""
+    
     input_path = Path(input_path)
     parsed_files = load_project(input_path)
 

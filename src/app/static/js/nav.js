@@ -1,4 +1,4 @@
-// Mobile menu: open and close the primary links.
+
 
 const toggle = document.getElementById("nav-toggle");
 const links = document.getElementById("primary-links");

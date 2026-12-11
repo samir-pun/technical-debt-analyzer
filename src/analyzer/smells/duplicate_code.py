@@ -1,9 +1,3 @@
-"""
-duplicate_code.py
-
-Detects duplicated blocks of code within a single file, using a
-sliding window of normalized lines, hashed for comparison.
-"""
 
 from __future__ import annotations
 
@@ -12,7 +6,7 @@ from typing import List
 
 from .models import Smell
 
-BLOCK_SIZE = 6  # consecutive lines considered a "block"
+BLOCK_SIZE = 6  
 
 
 def _normalized_lines(source: str) -> List[str]:

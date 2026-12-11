@@ -1,8 +1,3 @@
-"""
-long_function.py
-
-Detects functions/methods that are too long.
-"""
 
 from __future__ import annotations
 
@@ -24,7 +19,7 @@ def _severity_for_length(length: int) -> str:
 
 
 def detect_long_functions(tree: ast.AST, relative_path: str) -> List[Smell]:
-    """Walk the AST and flag any function above MEDIUM_THRESHOLD lines."""
+    
     smells: List[Smell] = []
 
     for node in ast.walk(tree):

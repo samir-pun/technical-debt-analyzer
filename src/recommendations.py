@@ -1,20 +1,14 @@
-"""
-recommendations.py
 
-Turns a file's metrics, smell counts and ML predictions into plain-language
-refactoring advice. Rule-based: every recommendation comes from the same
-measurements that produced the risk score, so advice is traceable to evidence.
-"""
 
 from __future__ import annotations
 
 from typing import List
 
-# Radon complexity bands: 1-5 A, 6-10 B, 11-20 C, so above 10 is "moderate" or worse.
+
 COMPLEXITY_THRESHOLD = 10
-# Radon maintainability ranks: 20-100 is A, below 20 is B or worse.
+
 MAINTAINABILITY_THRESHOLD = 20
-# 0.5 is the default decision boundary for a predicted probability.
+
 ML_THRESHOLD = 0.5
 
 SMELL_ADVICE = {

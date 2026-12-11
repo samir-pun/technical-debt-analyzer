@@ -1,11 +1,4 @@
-"""
-risk.py
 
-Combines the two trained smell-detection models with the analyser's own
-metrics into one composite LOW / MEDIUM / HIGH risk verdict per file.
-
-The weights, caps and cut-offs live in src/config.py.
-"""
 
 from __future__ import annotations
 
@@ -18,8 +11,8 @@ from .. import config
 
 MODELS_DIR = Path("src/ml/saved_models")
 
-# Must match the exact column order the models were trained on
-# (the CSV columns, minus the label column).
+
+
 FEATURE_ORDER = [
     "loc", "lloc", "scloc", "comments", "single_comments", "multi_comments",
     "blanks", "h1", "h2", "n1", "n2", "vocabulary", "length",
@@ -31,7 +24,7 @@ _long_method_model = None
 
 
 def _load_models():
-    """Load both trained models once, cache them for reuse."""
+    
     global _large_class_model, _long_method_model
     if _large_class_model is None:
         _large_class_model = joblib.load(MODELS_DIR / "large_class_random_forest.joblib")
@@ -41,7 +34,7 @@ def _load_models():
 
 
 def _extract_features(row: dict) -> pd.DataFrame:
-    """Pull just the model's expected features, in the correct order."""
+    
     return pd.DataFrame([{key: row[key] for key in FEATURE_ORDER}])
 
 
@@ -50,7 +43,7 @@ def _clamp(value: float) -> float:
 
 
 def compute_smell_probabilities(row: dict) -> dict:
-    """Return each model's predicted probability that this file has that smell."""
+    
     large_class_model, long_method_model = _load_models()
     X = _extract_features(row)
 
@@ -69,16 +62,7 @@ def score_file(
     weights: dict | None = None,
     thresholds: tuple[float, float] | None = None,
 ) -> dict:
-    """
-    Turn a file's metrics and its model probabilities into a 0-1 composite
-    score and a LOW / MEDIUM / HIGH label. No models are run here.
-
-    weights and thresholds default to the values in src/config.py. Passing
-    others lets an experiment re-score the same files without editing code.
-
-    The smell count carries the largest weight because it covers four smell
-    types, while the models cover only two narrow, size-based smells.
-    """
+    
     weights = weights or config.RISK_WEIGHTS
     low_max, medium_max = thresholds or (config.LOW_MAX, config.MEDIUM_MAX)
 
@@ -115,5 +99,5 @@ def compute_risk(
     weights: dict | None = None,
     thresholds: tuple[float, float] | None = None,
 ) -> dict:
-    """Run both models on a file, then score it."""
+   
     return score_file(row, compute_smell_probabilities(row), weights, thresholds)

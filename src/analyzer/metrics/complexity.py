@@ -1,18 +1,4 @@
-"""
-complexity.py
 
-Cyclomatic complexity, calculated via radon.
-
-We use radon's own letter-grade bands (A-F) rather than inventing our
-own numeric cutoffs, since that gives us a defensible, citable basis:
-
-    A: 1-5    simple, low risk
-    B: 6-10   still low risk
-    C: 11-20  moderate risk
-    D: 21-30  more than moderate risk
-    E: 31-40  high risk
-    F: 41+    very high risk
-"""
 
 from __future__ import annotations
 
@@ -38,7 +24,7 @@ class ComplexityResult:
 
 
 def calculate_complexity(source: str) -> ComplexityResult:
-    """Run radon's complexity visitor over a source file's text."""
+
     try:
         blocks = cc_visit(source)
     except SyntaxError:

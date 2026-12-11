@@ -1,11 +1,4 @@
-"""
-cross_validate.py
 
-5-fold stratified cross-validation for Logistic Regression and Random
-Forest on both smell datasets (proposal deliverable).
-
-Run with: python3 -m src.ml.cross_validate
-"""
 
 from __future__ import annotations
 
@@ -24,11 +17,11 @@ F1_TARGET = 0.75  # target stated in the project proposal
 def run_cross_validation(path: str, label_column: str) -> dict:
     X, y = load_data(path, label_column)
 
-    # Stratified: every fold keeps the same smelly / not-smelly ratio.
+    
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 
     models = {
-        # Scaler lives inside the pipeline so it is fitted per fold (no leakage).
+    
         "Logistic Regression": make_pipeline(
             StandardScaler(),
             LogisticRegression(class_weight="balanced", max_iter=1000, random_state=42),

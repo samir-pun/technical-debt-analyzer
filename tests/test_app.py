@@ -1,4 +1,4 @@
-"""Smoke tests for the dashboard routes: upload, results and chart pages."""
+
 
 import io
 from pathlib import Path

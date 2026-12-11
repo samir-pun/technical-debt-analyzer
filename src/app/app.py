@@ -1,20 +1,4 @@
-"""
-app.py
 
-Flask web dashboard for the Technical Debt Analyzer.
-
-Run from the project root with:
-    python3 -m src.app.app
-Then open http://127.0.0.1:5001
-
-Pages:
-    /                              landing page
-    /upload                        upload form
-    /analyze        (POST)         runs the analysis, redirects to the results
-    /results/<id>                  quality gate, ranking, file notes
-    /results/<id>/charts           first chart page
-    /results/<id>/charts/<chart>   one page per chart
-"""
 
 from __future__ import annotations
 
@@ -33,20 +17,19 @@ from ..pipeline import predict_project
 from .charts import build_charts
 
 app = Flask(__name__)
-# /charts and /charts/distribution both serve the first chart; do not redirect one to the other.
+
 app.url_map.redirect_defaults = False
 app.config["MAX_CONTENT_LENGTH"] = 500 * 1024 * 1024  # 500 MB upload limit
 
 ALLOWED_SUFFIXES = {".py", ".zip"}
 _PLOTLY_JS = None
 
-# Finished analyses are kept in memory so the results and chart pages can be
-# opened (and reopened) after the upload. Only the newest MAX_STORED are kept.
+
 MAX_STORED = 20
 _RESULTS: "OrderedDict[str, dict]" = OrderedDict()
 _LOCK = threading.Lock()
 
-# URL name -> page title, in the order shown in the chart tabs.
+
 CHART_PAGES = {
     "distribution": "Risk levels",
     "scores": "Risk scores",
@@ -88,7 +71,7 @@ def too_large(_error):
 
 @app.route("/plotly.js")
 def plotly_js():
-    """Serve plotly.js from the installed package so charts work offline."""
+    
     global _PLOTLY_JS
     if _PLOTLY_JS is None:
         _PLOTLY_JS = get_plotlyjs()
@@ -131,7 +114,7 @@ def analyze():
             return render_template("upload.html", error=str(exc)), 400
 
     result_id = _store_result(result)
-    # 303 so a refresh of the results page never re-submits the upload.
+    
     return redirect(url_for("results", result_id=result_id), code=303)
 
 

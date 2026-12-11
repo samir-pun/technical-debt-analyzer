@@ -1,4 +1,3 @@
-"""Checks that the dashboard's CSS and JavaScript live in static files, not in the templates."""
 
 import io
 from pathlib import Path
